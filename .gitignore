@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets et configuration locale
+.env
+*.pem
+id_*
+*.key
+
+# Bases de données locales
+*.db
+*.sqlite3
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
