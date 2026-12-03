@@ -1,4 +1,4 @@
-"""Fournit les opérations CRUD en base de données pour les machines virtuelles."""
+"""Fournit les opérations CRUD en base de données pour les machines."""
 
 from sqlmodel import Session, select
 from app.schemas.machine import MachineCreate, MachineUpdate
@@ -34,15 +34,17 @@ def list_machines(session: Session, skip: int = 0, limit: int = 100) -> list[Mac
     Returns:
         Liste des instances `Machine` correspondant aux critères de pagination.
     """
-    return session.exec(select(Machine).offset(skip).limit(limit)).all()
+    return session.exec(
+        select(Machine).order_by(Machine.id).offset(skip).limit(limit)
+    ).all()
 
 
 def get_machine(session: Session, machine_id: int) -> Machine | None:
-    """Récupère une machine de la base de données a partir de son id
+    """Récupère une machine de la base de données à partir de son id
 
     Args:
         session: Session de base de données utilisée pour la lecture.
-        machine_id: L'id de la machine a récuperer
+        machine_id: L'id de la machine a récupérer
 
     Returns:
         L'objet de notre machine ou None si rien
