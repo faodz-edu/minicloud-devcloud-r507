@@ -40,11 +40,11 @@ class MachineUpdate(BaseModel):
         disk_gb: Nouvelle capacité disque en Go, si modifiée.
     """
 
-    name: str | None = Field(default=None, min_length=1, max_length=64)
-    os: str | None = Field(default=None, min_length=1, max_length=64)
-    cpu: int | None = Field(default=None, ge=1, le=16)
-    ram_mb: int | None = Field(default=None, ge=128, le=16384)
-    disk_gb: int | None = Field(default=None, ge=1, le=500)
+    name: str = Field(default=None, min_length=1, max_length=64)
+    os: str = Field(default=None, min_length=1, max_length=64)
+    cpu: int = Field(default=None, ge=1, le=16)
+    ram_mb: int = Field(default=None, ge=128, le=16384)
+    disk_gb: int = Field(default=None, ge=1, le=500)
 
 
 class MachineRead(BaseModel):

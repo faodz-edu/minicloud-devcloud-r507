@@ -82,3 +82,12 @@ def test_list_machines_pagination(client: TestClient) -> None:
     response = client.get("/machines/", params={"skip": 1, "limit": 1})
     assert response.status_code == 200
     assert len(response.json()) == 1
+
+
+def test_update_machine_null_name_rejected(client: TestClient) -> None:
+    """Vérifie qu'un PATCH avec name à null est refusé par une erreur 422."""
+    machine_id = client.post("/machines/", json=VALID_MACHINE).json()["id"]
+    response = client.patch(f"/machines/{machine_id}", json={"name": None})
+    assert response.status_code == 422
+    unchanged = client.get(f"/machines/{machine_id}").json()
+    assert unchanged["name"] == VALID_MACHINE["name"]
