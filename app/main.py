@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from app.routers.machine import router as machines_router
+from app.routers.auth import router as auth_router
 
 
 class HealthResponse(BaseModel):
@@ -17,6 +18,7 @@ class HealthResponse(BaseModel):
 
 app = FastAPI(title="minicloud-devcloud-R507", version="0.1.0")
 app.include_router(machines_router)
+app.include_router(auth_router)
 
 
 @app.get("/health", response_model=HealthResponse, status_code=200)
