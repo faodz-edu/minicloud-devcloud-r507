@@ -2,6 +2,7 @@
 
 from fastapi.testclient import TestClient
 from app.core.security import decode_access_token
+from app.core.security import create_access_token
 
 VALID_USER = {"email": "Test.email@test.fr", "password": "bonjour1234"}
 
@@ -54,3 +55,32 @@ def test_login_failure_is_indistinguishable(client: TestClient):
     res2 = client.post("/auth/login", data=data)
     assert res2.status_code == 401
     assert res1.json() == res2.json()
+
+
+def test_me_returns_current_user(client: TestClient, auth_headers: dict[str, str]):
+    """Vérifie que /auth/me renvoie le profil de l'utilisateur connecté."""
+    responses = client.get("/auth/me", headers=auth_headers)
+    assert responses.status_code == 200
+    assert responses.json()["email"] == "pytest.pytest@pytest.fr"
+    assert "hashed_password" not in responses.json()
+
+
+def test_me_without_token(client: TestClient):
+    """Vérifie qu'un appel à /auth/me sans jeton renvoie une erreur 401."""
+    response = client.get("/auth/me")
+    assert response.status_code == 401
+
+
+def test_me_with_invalid_token(client: TestClient):
+    """Vérifie qu'un jeton JWT invalide renvoie une erreur 401."""
+    response = client.get(
+        "/auth/me", headers={"Authorization": "Bearer n-importe-quoi"}
+    )
+    assert response.status_code == 401
+
+
+def test_me_token_of_deleted_user(client: TestClient):
+    """Vérifie qu'un jeton lié à un utilisateur inexistant renvoie 401."""
+    token = create_access_token("999")
+    response = client.get("/auth/me", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 401

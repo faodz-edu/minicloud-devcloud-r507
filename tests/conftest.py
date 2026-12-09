@@ -43,3 +43,15 @@ def client_fixture(session: Session) -> Generator[TestClient, None, None]:
         yield client
 
     app.dependency_overrides.clear()
+
+
+@pytest.fixture(name="auth_headers")
+def auth_fixture(client: TestClient) -> dict[str, str]:
+    """Fournit les en-têtes d'un utilisateur connecté."""
+    dico = {"email": "pytest.pytest@pytest.fr", "password": "bonjour1234"}
+    client.post("/auth/register", json=dico)
+    response = client.post(
+        "/auth/login", data={"username": dico["email"], "password": dico["password"]}
+    ).json()
+    token = response["access_token"]
+    return {"Authorization": f"Bearer {token}"}
