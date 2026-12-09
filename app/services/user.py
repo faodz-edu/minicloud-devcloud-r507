@@ -14,6 +14,11 @@ def get_user_by_email(session: Session, email: str) -> User | None:
     return session.exec(req).first()
 
 
+def get_user_by_id(session: Session, id: int) -> User | None:
+    """Recherche un utilisateur par son id."""
+    return session.get(User, id)
+
+
 def create_user(session: Session, data: UserCreate) -> User:
     """Crée un nouvel utilisateur avec son mot de passe haché."""
     user = User(email=data.email.lower(), hashed_password=hash_password(data.password))
