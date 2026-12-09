@@ -8,6 +8,8 @@ from app.services import user as svc
 from fastapi.security import OAuth2PasswordRequestForm
 from app.schemas.auth import Token
 from app.core.security import create_access_token
+from app.models.user import User
+from app.core.deps import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
@@ -38,3 +40,8 @@ def login(
         )
     token = create_access_token(str(user.id))
     return Token(access_token=token, token_type="bearer")
+
+
+@router.get("/me", response_model=UserRead)
+def read_current_user(current_user: User = Depends(get_current_user)):
+    return current_user
