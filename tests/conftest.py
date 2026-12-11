@@ -48,7 +48,18 @@ def client_fixture(session: Session) -> Generator[TestClient, None, None]:
 @pytest.fixture(name="auth_headers")
 def auth_fixture(client: TestClient) -> dict[str, str]:
     """Fournit les en-têtes d'un utilisateur connecté."""
-    dico = {"email": "pytest.pytest@pytest.fr", "password": "bonjour1234"}
+    return _login_headers(client, "pytest.pytest@pytest.fr")
+
+
+@pytest.fixture(name="other_auth_headers")
+def other_auth_fixture(client: TestClient) -> dict[str, str]:
+    """Fournit les en-têtes d'un second utilisateur connecté."""
+    return _login_headers(client, "other@mail.fr")
+
+
+def _login_headers(client: TestClient, email: str) -> dict[str, str]:
+    """Inscrit et connecte un utilisateur, puis renvoie ses en-têtes."""
+    dico = {"email": email, "password": "bonjour1234"}
     client.post("/auth/register", json=dico)
     response = client.post(
         "/auth/login", data={"username": dico["email"], "password": dico["password"]}

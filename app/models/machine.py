@@ -3,6 +3,7 @@
 from enum import Enum
 from datetime import datetime, timezone
 from sqlmodel import Field, SQLModel
+from sqlalchemy import UniqueConstraint
 
 
 class MachineStatus(str, Enum):
@@ -44,7 +45,10 @@ class Machine(SQLModel, table=True):
         ip_address: Adresse IP attribuée à la machine, ou None si non assignée.
         status: État actuel de la machine (CREATING par défaut).
         created_at: Date et heure de création de l'enregistrement en UTC.
+        owner_id: Identifiant de l'utilisateur propriétaire de la machine.
     """
+
+    __table_args__ = (UniqueConstraint("owner_id", "name"),)
 
     id: int | None = Field(default=None, primary_key=True)
     name: str = Field(index=True)
@@ -55,3 +59,4 @@ class Machine(SQLModel, table=True):
     ip_address: str | None = Field(default=None)
     status: MachineStatus = MachineStatus.CREATING
     created_at: datetime = Field(default_factory=utc_now)
+    owner_id: int = Field(foreign_key="users.id")
