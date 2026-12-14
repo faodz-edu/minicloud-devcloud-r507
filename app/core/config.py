@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
+    docker_machine_image: str = "minicloud-machine"
+    ssh_public_key_path: str = "~/.minicloud/platform_ed25519.pub"
 
 
 settings = Settings()
