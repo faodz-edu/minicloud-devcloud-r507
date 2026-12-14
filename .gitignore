@@ -20,3 +20,6 @@ id_*
 .vscode/
 .idea/
 .DS_Store
+
+.minicloud/
+*_ed25519
